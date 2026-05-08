@@ -9,38 +9,220 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppRelatoriosIndexRouteImport } from './routes/app.relatorios.index'
+import { Route as AppPerfilIndexRouteImport } from './routes/app.perfil.index'
+import { Route as AppPdvIndexRouteImport } from './routes/app.pdv.index'
+import { Route as AppCobrancasIndexRouteImport } from './routes/app.cobrancas.index'
+import { Route as AppClientesIndexRouteImport } from './routes/app.clientes.index'
+import { Route as AppPagamentoIdRouteImport } from './routes/app.pagamento.$id'
+import { Route as AppFiadoNovoRouteImport } from './routes/app.fiado.novo'
+import { Route as AppClientesNovoRouteImport } from './routes/app.clientes.novo'
+import { Route as AppClientesIdRouteImport } from './routes/app.clientes.$id'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRelatoriosIndexRoute = AppRelatoriosIndexRouteImport.update({
+  id: '/relatorios/',
+  path: '/relatorios/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPerfilIndexRoute = AppPerfilIndexRouteImport.update({
+  id: '/perfil/',
+  path: '/perfil/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPdvIndexRoute = AppPdvIndexRouteImport.update({
+  id: '/pdv/',
+  path: '/pdv/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCobrancasIndexRoute = AppCobrancasIndexRouteImport.update({
+  id: '/cobrancas/',
+  path: '/cobrancas/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClientesIndexRoute = AppClientesIndexRouteImport.update({
+  id: '/clientes/',
+  path: '/clientes/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPagamentoIdRoute = AppPagamentoIdRouteImport.update({
+  id: '/pagamento/$id',
+  path: '/pagamento/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFiadoNovoRoute = AppFiadoNovoRouteImport.update({
+  id: '/fiado/novo',
+  path: '/fiado/novo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClientesNovoRoute = AppClientesNovoRouteImport.update({
+  id: '/clientes/novo',
+  path: '/clientes/novo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClientesIdRoute = AppClientesIdRouteImport.update({
+  id: '/clientes/$id',
+  path: '/clientes/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/app/': typeof AppIndexRoute
+  '/app/clientes/$id': typeof AppClientesIdRoute
+  '/app/clientes/novo': typeof AppClientesNovoRoute
+  '/app/fiado/novo': typeof AppFiadoNovoRoute
+  '/app/pagamento/$id': typeof AppPagamentoIdRoute
+  '/app/clientes/': typeof AppClientesIndexRoute
+  '/app/cobrancas/': typeof AppCobrancasIndexRoute
+  '/app/pdv/': typeof AppPdvIndexRoute
+  '/app/perfil/': typeof AppPerfilIndexRoute
+  '/app/relatorios/': typeof AppRelatoriosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/app': typeof AppIndexRoute
+  '/app/clientes/$id': typeof AppClientesIdRoute
+  '/app/clientes/novo': typeof AppClientesNovoRoute
+  '/app/fiado/novo': typeof AppFiadoNovoRoute
+  '/app/pagamento/$id': typeof AppPagamentoIdRoute
+  '/app/clientes': typeof AppClientesIndexRoute
+  '/app/cobrancas': typeof AppCobrancasIndexRoute
+  '/app/pdv': typeof AppPdvIndexRoute
+  '/app/perfil': typeof AppPerfilIndexRoute
+  '/app/relatorios': typeof AppRelatoriosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/app/': typeof AppIndexRoute
+  '/app/clientes/$id': typeof AppClientesIdRoute
+  '/app/clientes/novo': typeof AppClientesNovoRoute
+  '/app/fiado/novo': typeof AppFiadoNovoRoute
+  '/app/pagamento/$id': typeof AppPagamentoIdRoute
+  '/app/clientes/': typeof AppClientesIndexRoute
+  '/app/cobrancas/': typeof AppCobrancasIndexRoute
+  '/app/pdv/': typeof AppPdvIndexRoute
+  '/app/perfil/': typeof AppPerfilIndexRoute
+  '/app/relatorios/': typeof AppRelatoriosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/signup'
+    | '/app/'
+    | '/app/clientes/$id'
+    | '/app/clientes/novo'
+    | '/app/fiado/novo'
+    | '/app/pagamento/$id'
+    | '/app/clientes/'
+    | '/app/cobrancas/'
+    | '/app/pdv/'
+    | '/app/perfil/'
+    | '/app/relatorios/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/signup'
+    | '/app'
+    | '/app/clientes/$id'
+    | '/app/clientes/novo'
+    | '/app/fiado/novo'
+    | '/app/pagamento/$id'
+    | '/app/clientes'
+    | '/app/cobrancas'
+    | '/app/pdv'
+    | '/app/perfil'
+    | '/app/relatorios'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/login'
+    | '/signup'
+    | '/app/'
+    | '/app/clientes/$id'
+    | '/app/clientes/novo'
+    | '/app/fiado/novo'
+    | '/app/pagamento/$id'
+    | '/app/clientes/'
+    | '/app/cobrancas/'
+    | '/app/pdv/'
+    | '/app/perfil/'
+    | '/app/relatorios/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +230,113 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/relatorios/': {
+      id: '/app/relatorios/'
+      path: '/relatorios'
+      fullPath: '/app/relatorios/'
+      preLoaderRoute: typeof AppRelatoriosIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/perfil/': {
+      id: '/app/perfil/'
+      path: '/perfil'
+      fullPath: '/app/perfil/'
+      preLoaderRoute: typeof AppPerfilIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pdv/': {
+      id: '/app/pdv/'
+      path: '/pdv'
+      fullPath: '/app/pdv/'
+      preLoaderRoute: typeof AppPdvIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cobrancas/': {
+      id: '/app/cobrancas/'
+      path: '/cobrancas'
+      fullPath: '/app/cobrancas/'
+      preLoaderRoute: typeof AppCobrancasIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/clientes/': {
+      id: '/app/clientes/'
+      path: '/clientes'
+      fullPath: '/app/clientes/'
+      preLoaderRoute: typeof AppClientesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pagamento/$id': {
+      id: '/app/pagamento/$id'
+      path: '/pagamento/$id'
+      fullPath: '/app/pagamento/$id'
+      preLoaderRoute: typeof AppPagamentoIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/fiado/novo': {
+      id: '/app/fiado/novo'
+      path: '/fiado/novo'
+      fullPath: '/app/fiado/novo'
+      preLoaderRoute: typeof AppFiadoNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/clientes/novo': {
+      id: '/app/clientes/novo'
+      path: '/clientes/novo'
+      fullPath: '/app/clientes/novo'
+      preLoaderRoute: typeof AppClientesNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/clientes/$id': {
+      id: '/app/clientes/$id'
+      path: '/clientes/$id'
+      fullPath: '/app/clientes/$id'
+      preLoaderRoute: typeof AppClientesIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppIndexRoute: typeof AppIndexRoute
+  AppClientesIdRoute: typeof AppClientesIdRoute
+  AppClientesNovoRoute: typeof AppClientesNovoRoute
+  AppFiadoNovoRoute: typeof AppFiadoNovoRoute
+  AppPagamentoIdRoute: typeof AppPagamentoIdRoute
+  AppClientesIndexRoute: typeof AppClientesIndexRoute
+  AppCobrancasIndexRoute: typeof AppCobrancasIndexRoute
+  AppPdvIndexRoute: typeof AppPdvIndexRoute
+  AppPerfilIndexRoute: typeof AppPerfilIndexRoute
+  AppRelatoriosIndexRoute: typeof AppRelatoriosIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppIndexRoute: AppIndexRoute,
+  AppClientesIdRoute: AppClientesIdRoute,
+  AppClientesNovoRoute: AppClientesNovoRoute,
+  AppFiadoNovoRoute: AppFiadoNovoRoute,
+  AppPagamentoIdRoute: AppPagamentoIdRoute,
+  AppClientesIndexRoute: AppClientesIndexRoute,
+  AppCobrancasIndexRoute: AppCobrancasIndexRoute,
+  AppPdvIndexRoute: AppPdvIndexRoute,
+  AppPerfilIndexRoute: AppPerfilIndexRoute,
+  AppRelatoriosIndexRoute: AppRelatoriosIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
