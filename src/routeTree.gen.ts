@@ -14,6 +14,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppRelatoriosIndexRouteImport } from './routes/app.relatorios.index'
+import { Route as AppPerfilIndexRouteImport } from './routes/app.perfil.index'
+import { Route as AppPdvIndexRouteImport } from './routes/app.pdv.index'
+import { Route as AppCobrancasIndexRouteImport } from './routes/app.cobrancas.index'
 import { Route as AppClientesIndexRouteImport } from './routes/app.clientes.index'
 import { Route as AppPagamentoIdRouteImport } from './routes/app.pagamento.$id'
 import { Route as AppFiadoNovoRouteImport } from './routes/app.fiado.novo'
@@ -43,6 +47,26 @@ const IndexRoute = IndexRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRelatoriosIndexRoute = AppRelatoriosIndexRouteImport.update({
+  id: '/relatorios/',
+  path: '/relatorios/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPerfilIndexRoute = AppPerfilIndexRouteImport.update({
+  id: '/perfil/',
+  path: '/perfil/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPdvIndexRoute = AppPdvIndexRouteImport.update({
+  id: '/pdv/',
+  path: '/pdv/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCobrancasIndexRoute = AppCobrancasIndexRouteImport.update({
+  id: '/cobrancas/',
+  path: '/cobrancas/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppClientesIndexRoute = AppClientesIndexRouteImport.update({
@@ -82,6 +106,10 @@ export interface FileRoutesByFullPath {
   '/app/fiado/novo': typeof AppFiadoNovoRoute
   '/app/pagamento/$id': typeof AppPagamentoIdRoute
   '/app/clientes/': typeof AppClientesIndexRoute
+  '/app/cobrancas/': typeof AppCobrancasIndexRoute
+  '/app/pdv/': typeof AppPdvIndexRoute
+  '/app/perfil/': typeof AppPerfilIndexRoute
+  '/app/relatorios/': typeof AppRelatoriosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -93,6 +121,10 @@ export interface FileRoutesByTo {
   '/app/fiado/novo': typeof AppFiadoNovoRoute
   '/app/pagamento/$id': typeof AppPagamentoIdRoute
   '/app/clientes': typeof AppClientesIndexRoute
+  '/app/cobrancas': typeof AppCobrancasIndexRoute
+  '/app/pdv': typeof AppPdvIndexRoute
+  '/app/perfil': typeof AppPerfilIndexRoute
+  '/app/relatorios': typeof AppRelatoriosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,6 +138,10 @@ export interface FileRoutesById {
   '/app/fiado/novo': typeof AppFiadoNovoRoute
   '/app/pagamento/$id': typeof AppPagamentoIdRoute
   '/app/clientes/': typeof AppClientesIndexRoute
+  '/app/cobrancas/': typeof AppCobrancasIndexRoute
+  '/app/pdv/': typeof AppPdvIndexRoute
+  '/app/perfil/': typeof AppPerfilIndexRoute
+  '/app/relatorios/': typeof AppRelatoriosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,6 +156,10 @@ export interface FileRouteTypes {
     | '/app/fiado/novo'
     | '/app/pagamento/$id'
     | '/app/clientes/'
+    | '/app/cobrancas/'
+    | '/app/pdv/'
+    | '/app/perfil/'
+    | '/app/relatorios/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -131,6 +171,10 @@ export interface FileRouteTypes {
     | '/app/fiado/novo'
     | '/app/pagamento/$id'
     | '/app/clientes'
+    | '/app/cobrancas'
+    | '/app/pdv'
+    | '/app/perfil'
+    | '/app/relatorios'
   id:
     | '__root__'
     | '/'
@@ -143,6 +187,10 @@ export interface FileRouteTypes {
     | '/app/fiado/novo'
     | '/app/pagamento/$id'
     | '/app/clientes/'
+    | '/app/cobrancas/'
+    | '/app/pdv/'
+    | '/app/perfil/'
+    | '/app/relatorios/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -187,6 +235,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/app/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/relatorios/': {
+      id: '/app/relatorios/'
+      path: '/relatorios'
+      fullPath: '/app/relatorios/'
+      preLoaderRoute: typeof AppRelatoriosIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/perfil/': {
+      id: '/app/perfil/'
+      path: '/perfil'
+      fullPath: '/app/perfil/'
+      preLoaderRoute: typeof AppPerfilIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pdv/': {
+      id: '/app/pdv/'
+      path: '/pdv'
+      fullPath: '/app/pdv/'
+      preLoaderRoute: typeof AppPdvIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cobrancas/': {
+      id: '/app/cobrancas/'
+      path: '/cobrancas'
+      fullPath: '/app/cobrancas/'
+      preLoaderRoute: typeof AppCobrancasIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/clientes/': {
@@ -234,6 +310,10 @@ interface AppRouteChildren {
   AppFiadoNovoRoute: typeof AppFiadoNovoRoute
   AppPagamentoIdRoute: typeof AppPagamentoIdRoute
   AppClientesIndexRoute: typeof AppClientesIndexRoute
+  AppCobrancasIndexRoute: typeof AppCobrancasIndexRoute
+  AppPdvIndexRoute: typeof AppPdvIndexRoute
+  AppPerfilIndexRoute: typeof AppPerfilIndexRoute
+  AppRelatoriosIndexRoute: typeof AppRelatoriosIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -243,6 +323,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppFiadoNovoRoute: AppFiadoNovoRoute,
   AppPagamentoIdRoute: AppPagamentoIdRoute,
   AppClientesIndexRoute: AppClientesIndexRoute,
+  AppCobrancasIndexRoute: AppCobrancasIndexRoute,
+  AppPdvIndexRoute: AppPdvIndexRoute,
+  AppPerfilIndexRoute: AppPerfilIndexRoute,
+  AppRelatoriosIndexRoute: AppRelatoriosIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
